@@ -90,7 +90,7 @@ topics:skillGroups.map(([name,desc,tools])=>[name,tools]),
 cards:[['Event Budget Manager','TypeScript · REST APIs · CSV','code',()=>techPopup(0)]]},
 {intro:'I learned how to plan day-to-day operations in two different settings, from packing bakery orders at UBC to coordinating investor events at Xianfeng Futures.',
 topics:[['Batch planning','For a sale of 50 cream puffs, I scaled recipes across three flavours and estimated the cost of ingredients and packaging.'],['Order fulfilment','I counted orders by flavour, planned each batch and checked every box before pickup.'],['Events & content','I coordinated two events for 100+ attendees and used Excel and Tableau to track how our WeChat posts performed.']],
-cards:[['Campus Bakery','Batch planning & costs','cake','#campus'],['Xianfeng Futures','Events & content operations','calendar',openIntern]]},
+cards:[['Campus Bakery','Batch planning & costs','cake',openCampusBakery],['Xianfeng Futures','Events & content operations','calendar',openIntern]]},
 {intro:'At Xianfeng Futures, I turned market data into five updates and one futures report each week. My June pulp report explored why futures fell faster than spot prices.',
 topics:[['Price analysis','I used Mysteel and Excel to compare Silver Star pulp prices with the main futures contract. I calculated the basis by subtracting futures from spot.'],['Supply & inventory','Port stocks reached 2.328 million tonnes, about 23% above the four-year average of 1.9 million.'],['Trading activity','I compared trading volume with changes in open interest to understand how participation shifted across contracts.']],
 cards:[['Xianfeng Futures','Internship experience','case',openIntern]]},
@@ -118,6 +118,20 @@ ${v.topics.map(([name,copy])=>`<div class="topic"><h3>${name}</h3><p>${copy}</p>
 </section><section><a class="backShelf" href="#shelf">← Back to Shelf</a><h3>Selected Work</h3>
 ${v.cards.map(([title,caption,icon],index)=>`<button class="entryCard" onclick="openEntry(${i},${index})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${marks[icon]}"/></svg><span><b>${title}</b><small>${caption}</small></span><i aria-hidden="true">↗</i></button>`).join('')}
 </section></div>`
+}
+function openCampusBakery(){
+show(`<section class="internship" aria-label="Campus Bakery">
+<div class="kicker">Business &nbsp; / &nbsp; 01</div>
+<div class="line"><h2>Campus Bakery</h2><span>UBC · Vancouver, BC</span></div>
+<div class="line role"><strong>Batch planning &amp; costs</strong><span>Co-founder</span></div>
+<ul>
+<li><b>Batch planning.</b> A friend and I planned a campus sale of <b>50 cream puffs</b>. I divided the target across three flavours and scaled each recipe to match.</li>
+<li><b>Cost estimates.</b> I priced the ingredients for each batch, then added the boxes, bags and piping supplies we needed to fill and pack the orders.</li>
+<li><b>Order fulfilment.</b> I grouped orders by flavour and checked the contents of each box before pickup.</li>
+</ul>
+<p>Counting packaging and piping supplies alongside ingredients gave me a clearer picture of what each batch cost.</p>
+</section>`)
+detail.scrollTop=0
 }
 function openEntry(i,j){
 const action=volumes[i].cards[j][3]
@@ -189,9 +203,14 @@ function inspectBook(i){
 let cvURL
 function route(){
 detail.close();window.scrollTo(0,0);let h=location.hash.slice(1)||'home';if(h==='creative'||h==='journal')h='artwork';if(h==='bakery')h='entrepreneurship';let modal=h==='contact';if(modal||h==='contents')h='home'
+const campus=h==='campus';if(campus)h='business'
 document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(cats.includes(h)||keys.includes(h)?'shelf':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 if(modal)contact()
 stage.dataset.page=h;stage.className=cats.includes(h)?"tech":keys.includes(h)?'project':h;stage.innerHTML=(['home','shelf'].includes(h)?'':pic('Shared-paper'))+page(h)
+if(campus){
+history.replaceState(null,'','#business')
+openCampusBakery()
+}
 if(h==='resume'){
 const a=stage.querySelector('.cvBar a')
 if(a.href.startsWith('data:')){
