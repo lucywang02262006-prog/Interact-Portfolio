@@ -599,3 +599,25 @@ dialog .contactCard a{display:flex;align-items:center;justify-content:space-betw
 .personalEntry em{grid-column:2}
 }
 @media(max-width:700px) and (orientation:portrait){.experience:has(#xpPanel1:not([hidden]))>img:nth-child(2){width:30%!important}}
+
+
+@media(max-width:700px) and (orientation:portrait){
+ #stage.tech>img.abs{top:0!important;height:100%!important;pointer-events:none}
+ .techPages.volumes{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:max(56px,10%) 10% max(65px,11%);overflow-wrap:anywhere}
+ .volumes section{display:contents}
+ .volumes section>*{grid-column:1/-1;min-width:0}
+ .volumes .folio{grid-column:1;grid-row:1;letter-spacing:.08em;font-size:clamp(10px,2.8cqw,13px)}
+ .volumes .backShelf{grid-column:2;grid-row:1;position:static;margin:0;padding:6px 0;font-size:clamp(12px,3.3cqw,15px)}
+ .volumes h2{font-size:min(9.5cqw,54px);margin:14px 0}
+ [data-page=entrepreneurship] .volumes h2{font-size:min(8.4cqw,50px)}
+ .volumes .entryCard{grid-template-columns:40px minmax(0,1fr) 16px;gap:8px;margin:6px 0;width:100%;padding:13px 9px}
+ .volumes .entryCard b{font-size:clamp(17px,4.7cqw,21px)}
+ .artSpread .artCard{grid-template-columns:clamp(42px,13cqw,64px) minmax(0,1fr) 16px}
+ .artSpread .artCard img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+ .volumes .artPrint{margin:10% auto 4%}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #stage.tech:not(.home){min-height:0}
+ .techPages.volumes{gap:0 8px;padding-block:max(80px,12%) max(88px,13%)}
+ .volumes .folio{max-width:37cqw}
+}
