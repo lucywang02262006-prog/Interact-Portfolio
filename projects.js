@@ -1,3 +1,4 @@
+const paperStyles=document.createElement('style');paperStyles.textContent="dialog .caseNote .caseSample{display:flex;align-items:center;gap:15px;border:1px solid #aa956e77;background:#fffaf499;width:100%;margin:12px 0;color:#343321;text-align:left;border-radius:10px;padding:10px}\n.caseNote .caseSample img{width:32%;height:auto;max-height:125px;object-fit:contain;border-radius:4px;margin:0}\n.caseSample b{font:600 24px var(--serif)}\n.caseSample small,.basisBox small{display:block;font:14px var(--sans);margin-top:4px}\n.basisBox{padding:15px;background:#f1ecd6;border-radius:10px}\n.basisBox label{display:block;margin:14px 0 5px}\n.basisBox input{display:block;width:100%;accent-color:#687134;cursor:pointer;margin:10px 0}\n.basisBox span{font:italic 18px var(--serif)}\ndialog:has(.caseGallery){width:min(1100px,96vw);max-width:96vw;max-height:95dvh;padding:16px;text-align:left}\ndialog .caseGallery .returnCase{margin:0 0 10px}\n.caseFrame{height:65dvh;overflow:auto;background:#fff}\ndialog .caseGallery .caseFrame button{display:block;width:100%;height:100%;border:0;border-radius:0;margin:0;padding:0;background:white;cursor:zoom-in}\ndialog .caseGallery .caseFrame img{display:block;object-fit:contain;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0}\ndialog .caseGallery .magnified button{width:max(150%,1600px);height:auto;cursor:zoom-out}\n.caseNav{display:flex;align-items:center;justify-content:space-between;text-align:center;font:600 20px var(--serif);gap:7px}\n@media(max-width:700px){.caseSample b{font-size:20px}.caseNav{font-size:16px}.caseFrame{height:55dvh}.caseNote .caseSample img{width:28%}.caseNote h2{max-width:96%}}\n\n";document.head.appendChild(paperStyles)
 const artGroups = [['Portraits & Memory',0,3],['Posters & Graphic Design',3,4],['Surreal Worlds',7,3]]
 const works = [
 [176,'A Photo Diary','I used white borders to bring the city lights, a sunset and a cart full of hydrangeas into the same frame.'],
@@ -65,19 +66,75 @@ const skillGroups=[
 ['Data Analytics','Turning complex data into meaningful business insights.','Python (Pandas) · Microsoft Excel · Tableau · Data Cleaning · Data Transformation · Data Visualization'],
 ['Digital Design','Creating intuitive and visually engaging digital experiences.','Figma · UI/UX Design · Interactive Prototyping · Web Design · Digital Content Creation'],
 ['Business & Technology','Bridging technical capabilities and business objectives.','Business Analytics · Dashboard Development · Financial Market Analysis · Product Development · Business Process Improvement']]
-const applications=[
-['Event Budget Manager','Software Development, REST APIs','Student clubs need to know how much of an event budget is left as expenses change. I built a TypeScript application that keeps the running total and remaining balance visible, even when spending goes over budget.','I designed REST endpoints to add, edit, filter and delete expenses. I grouped costs by category and added CSV export so organizers could review the records in a spreadsheet.','View project page','#budget'],
-]
-function techPopup(i){
-const [name,stack,overview,method,label,target]=applications[i]
-show(`<section class="internship techNote"><div class="kicker">Technology in Action &nbsp; / &nbsp; 0${i+1}</div><h2>${name}</h2><div class="role">${stack}</div><p>${overview}</p><p>${method}</p><div class="line"><button onclick="detail.close()">← Technology</button><a href="${target}">${label} →</a></div></section>`)
-detail.scrollTop=0
+const trackerURL='https://github.com/lucywang02262006-prog/Event-Budget-Tracker'
+const prototypeURL='https://www.figma.com/make/wyY12lRancnFVLUHVfmMxM/VC-Research-Dashboard?t=YLUi0QCH29flK1Aw-20&fullscreen=1'
+function external(url,text){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+' ↗</a>'}
+const cases={
+ tracker:['Technology','Club Event Budget Tracker','Software development','TypeScript · REST API',
+ [['The problem','A club treasurer needs to check a single purchase without losing sight of the full event budget. I built a dashboard that keeps the budget, total spending and remaining balance visible together.'],
+ ['Expense records','Organizers can add, edit and delete expenses across five categories. Filtering the list by category leaves the event totals unchanged.'],
+ ['Reporting','The CSV export includes every expense, even when a filter is active. This gives the team a complete record to review after an event.']]],
+ operations:['Business','Xianfeng Futures Co., Ltd.','Project Department Intern · Shanghai','Jun – Aug 2026',
+ [['Event operations','I coordinated two investor education and promotional events. I managed poster design, promotional videos, scheduling, venue setup and on-site logistics. The events drew <b>100+ participants</b> and generated <b>25+ inquiries</b> from prospective clients.'],
+ ['WeChat operations','I managed the company’s WeChat Channels and Official Account, from topic research and scriptwriting to production and publishing. I delivered <b>10+ videos and 25+ articles</b>. Our follower count grew by <b>8%</b>.']]],
+ disney:['Business · Case Competition','Imprint – Disney Marketing Innovation Challenge','Team Leader','Feb 2026',
+ [['The challenge','Why might Canadian families subscribe to Disney+ yet rarely use Perks? Our team identified three barriers. Subscribers could miss the program, find redemption difficult or see little local value in the rewards.'],
+ ['My role','I set the timeline, divided the work and led our analysis of subscriber behaviour and the appeal of the Disney brand. I brought the findings together in our final pitch.'],
+ ['Our proposal','We proposed a tiered rewards program with an easy first step. In-app prompts would introduce Perks, while seasonal activities and Canadian family experiences would give subscribers reasons to return.']]],
+ heist:['Business · Case Competition','PM Club – Heist Product Design Challenge','Team Leader','Nov 2025',
+ [['The challenge','Our team designed VC Radar for investors who sift through pitch decks, emails and meeting notes to find promising founders. We mapped where an investor loses time between discovering a company and starting a conversation.'],
+ ['My role','I coordinated our cross-functional team under a tight deadline. I used our research to build an investor persona and map the user journey, then guided our UI and interaction design.'],
+ ['Product decisions','We compared impact and effort to prioritize people discovery, a networking graph and conversation tools. In the final pitch, I walked through the journey and explained which pain point each feature addressed.']]],
+ analysis:['Analytics','Xianfeng Futures Co., Ltd.','Project Department Intern · Shanghai','Jun – Aug 2026',
+ [['Market research','I used the Mysteel database and Excel to compare futures prices, trading volume, open interest and industry trends. Each week, I prepared <b>5 market updates and 1 futures report</b> for WeChat.'],
+ ['Reading the pulp market','I compared spot and futures prices on matching dates and calculated the difference, known as the basis. I then checked changes in open interest and inventories for context.'],
+ ['Audience analytics','I built Tableau and Excel dashboards to track <b>6+ metrics</b>, including views, engagement, traffic sources, follower growth and audience retention. I used those patterns to guide topic selection and publishing decisions.']]]
 }
+function caseNote(key){
+ const [area,title,role,date,items]=cases[key]
+ let more=''
+ if(key==='tracker')more=external(trackerURL,'View on GitHub')
+ if(key==='disney'||key==='heist'){
+ const disney=key==='disney'
+ more='<button class="caseSample" onclick="caseGallery(\''+key+'\')"><img alt="" src="'+caseImages[disney?'ds0':'pm1']+'"><span><b>'+(disney?'Disney+ Perks':'VC Radar')+'</b><small>'+(disney?'View the pitch deck · 7 slides':'Explore the FigJam board')+' ↗</small></span></button>'+(disney?'':external(prototypeURL,'Open Figma prototype'))
+ }
+ if(key==='analysis')more='<div class="basisBox"><b>Pulp market weekly · Method example</b><small>Illustrative values only · CNY per tonne</small><label>Spot 5,000 − Futures <output id="futureVal">4,900</output> = Basis <strong id="basisVal">+100</strong><input type="range" min="4700" max="5300" step="10" value="4900" aria-label="Illustrative futures price" oninput="updateBasis(this)"></label><span id="basisText" aria-live="polite">The spot price is 100 above the futures price.</span></div>'+privateSample()
+ show('<section class="internship caseNote"><div class="kicker">'+area+'</div><h2>'+title+'</h2><div class="line role"><strong>'+role+'</strong><span>'+date+'</span></div><ul>'+items.map(([label,desc])=>'<li><b>'+label+'.</b> '+desc+'</li>').join('')+'</ul>'+more+'</section>')
+ detail.scrollTop=0
+}
+function privateSample(){return ''}
+function updateBasis(input){
+ const v=Number(input.value),b=5000-v
+ inside.querySelector('#futureVal').textContent=v.toLocaleString('en-US')
+ inside.querySelector('#basisVal').textContent=(b>0?'+':'')+b
+ inside.querySelector('#basisText').textContent=b?'The spot price is '+Math.abs(b)+(b>0?' above':' below')+' the futures price.':'The two prices are equal.'
+}
+function caseGallery(key){
+ const disney=key==='disney',names=disney?['Disney+ Perks','Market analysis','Customer insights','Rewards strategy','Feasibility','Risks and mitigation','References']:['VC Radar · Full board','Investor persona','User journeys','Research notes','Impact and effort','Feature priorities','Design brief','Team planning']
+ let i=0
+ const prevScroll=detail.scrollTop
+ show('<div class="caseGallery"><button class="returnCase">← Back to case</button><div class="caseFrame"><button aria-label="Zoom in"><img alt=""></button></div><div class="caseNav"><button aria-label="Previous page">←</button><span aria-live="polite"></span><button aria-label="Next page">→</button></div></div>')
+ const view=inside.querySelector('.caseGallery'),frame=view.querySelector('.caseFrame'),pic=frame.querySelector('img'),zoom=frame.firstChild
+ function change(d){
+ i=(i+d+names.length)%names.length
+ frame.classList.remove('magnified');zoom.setAttribute('aria-label','Zoom in')
+ pic.src=caseImages[(disney?'ds':'pm')+i];pic.alt=names[i]
+ view.querySelector('span').textContent=(i+1)+' / '+names.length+' · '+names[i]
+ frame.scrollTo(0,0)
+ }
+ zoom.onclick=()=>{let on=frame.classList.toggle('magnified');zoom.setAttribute('aria-label',on?'Zoom out':'Zoom in');frame.scrollTo(0,0)}
+ view.querySelector('.returnCase').onclick=()=>{caseNote(key);detail.scrollTop=prevScroll;inside.querySelector('.caseSample').focus({preventScroll:true})}
+ view.querySelectorAll('.caseNav button').forEach((b,j)=>b.onclick=()=>change(j?1:-1))
+ detail.onkeydown=e=>{if(view.isConnected&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change(e.key==='ArrowRight'?1:-1)}}
+ change(0);detail.scrollTop=0
+}
+
+
 const work=[
-['Event Budget Manager','An expense tracker for club events.','I built a tool to help student clubs compare planned budgets with actual spending.',['Add, edit and delete expenses','Group expenses by category','Track the remaining balance','Export records as CSV'],'Separating calculations from the interface made it easier to test totals and overspending.','06-budget'],
+['Event Budget Tracker','An expense tracker for club events.','I built a tool to help student clubs compare planned budgets with actual spending.',['Add, edit and delete expenses','Group expenses by category','Track the remaining balance','Export records as CSV'],'Separating calculations from the interface made it easier to test totals and overspending.','06-budget'],
 
 
-['Campus Bakery','Planning a student-run pastry sale.','A friend and I planned a small cream puff sale at UBC. We worked backwards from a target of 50 pastries.',['Scale recipes by batch','Estimate packaging costs','Plan three flavours'],'Counting boxes, bags and piping supplies helped us see the full cost of each batch.','09-baking'],
+['Home Bakery','Planning a student-run pastry sale.','A friend and I planned a small cream puff sale at UBC. We worked backwards from a target of 50 pastries.',['Scale recipes by batch','Estimate packaging costs','Plan three flavours'],'Counting boxes, bags and piping supplies helped us see the full cost of each batch.','09-baking'],
 ['Basketball Stats','Comparing player performance in pandas.','I used player and game records to compare points, rebounds and assists.',['Group player records','Calculate averages','Filter across several metrics'],'Checking the unit of each row first helped me distinguish a player average from a single game.','05-budget'],
 
 ]
@@ -87,16 +144,18 @@ const keys=['budget','campus','stats'],cats=titles.map(x=>x.toLowerCase())
 const volumes=[
 {intro:'My technical background combines software development, data analytics, and digital design. I enjoy building practical applications, transforming raw data into actionable insights, and exploring how technology can improve business processes and user experiences.',
 topics:skillGroups.map(([name,desc,tools])=>[name,tools]),
-cards:[['Event Budget Manager','TypeScript · REST APIs · CSV','code',()=>techPopup(0)]]},
-{intro:'I learned how to plan day-to-day operations in two different settings, from packing bakery orders at UBC to coordinating investor events at Xianfeng Futures.',
-topics:[['Batch planning','For a sale of 50 cream puffs, I scaled recipes across three flavours and estimated the cost of ingredients and packaging.'],['Order fulfilment','I counted orders by flavour, planned each batch and checked every box before pickup.'],['Events & content','I coordinated two events for 100+ attendees and used Excel and Tableau to track how our WeChat posts performed.']],
-cards:[['Campus Bakery','Batch planning & costs','cake',openCampusBakery],['Xianfeng Futures','Events & content operations','calendar',openIntern]]},
-{intro:'At Xianfeng Futures, I turned market data into five updates and one futures report each week. My June pulp report explored why futures fell faster than spot prices.',
-topics:[['Price analysis','I used Mysteel and Excel to compare Silver Star pulp prices with the main futures contract. I calculated the basis by subtracting futures from spot.'],['Supply & inventory','Port stocks reached 2.328 million tonnes, about 23% above the four-year average of 1.9 million.'],['Trading activity','I compared trading volume with changes in open interest to understand how participation shifted across contracts.']],
-cards:[['Xianfeng Futures','Internship experience','case',openIntern]]},
-{intro:'In my first year at UBC, I co-founded a home bakery with a friend. We sold mantou, cream puffs and sandwich cookies to students on campus.',
-topics:[['Building the menu','We planned small batches, chose flavours and worked out ingredient and packaging costs before each sale.'],['Finding customers','I ran our Xiaohongshu account and designed bilingual menus. I promoted monthly specials and offered a single sandwich cookie as an add-on to a cream puff order.'],['Fulfilling orders','I turned orders into a production plan by flavour, then packed and checked each box before pickup.']],
-cards:[['Homemade Bakery','Co-founder · Products, posters & social media','cake',openBakery]]},
+cards:[['Event Budget Tracker','TypeScript · REST API · CSV','code',()=>caseNote('tracker')]]},
+{intro:'I’ve managed live events, a publishing calendar and two student teams. Each project started with a practical question about what the audience needed and what we could deliver on time.',
+topics:[['Operations','At Xianfeng Futures, I coordinated investor events and ran the company’s WeChat channels.'],['Marketing strategy','For Imprint, I led a team exploring how Disney+ Perks could reach more Canadian families.'],['Product design','For the Heist challenge, I helped our team turn investor research into a dashboard prototype.']],
+cards:[['Xianfeng Futures','Event & WeChat operations','calendar',()=>caseNote('operations')],['Imprint · Disney+ Perks','Marketing innovation challenge','bag',()=>caseNote('disney')],['PM Club · Heist','VC Radar · Product design challenge','report',()=>caseNote('heist')]]},
+{intro:'At Xianfeng Futures, I worked with two kinds of data. Market data helped me decide what to explain in each update. Audience data showed how readers responded.',
+topics:[['Market analysis','I used Mysteel and Excel to track futures prices, volume and open interest alongside industry trends.'],['Weekly reporting','I turned my research into five market updates and one futures report each week.'],['Audience analytics','I built Tableau and Excel dashboards to compare engagement, retention and traffic sources across WeChat posts.']],
+cards:[['Xianfeng Futures','Market research & audience analytics','chart',()=>caseNote('analysis')]]},
+{intro:'I co-founded a home bakery with a friend in my first year at UBC. We sold mantou, cream puffs and sandwich cookies to students on campus.',
+topics:[['Batch planning & costs','For a sale of 50 cream puffs, I scaled recipes across three flavours and priced ingredients, boxes, bags and piping supplies.'],['Marketing','I designed bilingual menus and promoted seasonal flavours on Xiaohongshu.'],['Order fulfilment','I grouped orders by flavour, planned our batches and checked each box before pickup.']],
+cards:[['Home Bakery','Co-founder · Products, posters & social media','cake',openBakery]]},
+
+
 {intro:'',topics:[],cards:[]}]
 const marks={
 code:'M8 7 3 12 8 17 M16 7 21 12 16 17 M14 4 10 20',
@@ -118,20 +177,6 @@ ${v.topics.map(([name,copy])=>`<div class="topic"><h3>${name}</h3><p>${copy}</p>
 </section><section><a class="backShelf" href="#shelf">← Back to Shelf</a><h3>Selected Work</h3>
 ${v.cards.map(([title,caption,icon],index)=>`<button class="entryCard" onclick="openEntry(${i},${index})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${marks[icon]}"/></svg><span><b>${title}</b><small>${caption}</small></span><i aria-hidden="true">↗</i></button>`).join('')}
 </section></div>`
-}
-function openCampusBakery(){
-show(`<section class="internship" aria-label="Campus Bakery">
-<div class="kicker">Business &nbsp; / &nbsp; 01</div>
-<div class="line"><h2>Campus Bakery</h2><span>UBC · Vancouver, BC</span></div>
-<div class="line role"><strong>Batch planning &amp; costs</strong><span>Co-founder</span></div>
-<ul>
-<li><b>Batch planning.</b> A friend and I planned a campus sale of <b>50 cream puffs</b>. I divided the target across three flavours and scaled each recipe to match.</li>
-<li><b>Cost estimates.</b> I priced the ingredients for each batch, then added the boxes, bags and piping supplies we needed to fill and pack the orders.</li>
-<li><b>Order fulfilment.</b> I grouped orders by flavour and checked the contents of each box before pickup.</li>
-</ul>
-<p>Counting packaging and piping supplies alongside ingredients gave me a clearer picture of what each batch cost.</p>
-</section>`)
-detail.scrollTop=0
 }
 function openEntry(i,j){
 const action=volumes[i].cards[j][3]
@@ -203,13 +248,13 @@ function inspectBook(i){
 let cvURL
 function route(){
 detail.close();window.scrollTo(0,0);let h=location.hash.slice(1)||'home';if(h==='creative'||h==='journal')h='artwork';if(h==='bakery')h='entrepreneurship';let modal=h==='contact';if(modal||h==='contents')h='home'
-const campus=h==='campus';if(campus)h='business'
+const campus=h==='campus';if(campus)h='entrepreneurship'
 document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(cats.includes(h)||keys.includes(h)?'shelf':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 if(modal)contact()
 stage.dataset.page=h;stage.className=cats.includes(h)?"tech":keys.includes(h)?'project':h;stage.innerHTML=(['home','shelf'].includes(h)?'':pic('Shared-paper'))+page(h)
 if(campus){
-history.replaceState(null,'','#business')
-openCampusBakery()
+history.replaceState(null,'','#entrepreneurship')
+openBakery()
 }
 if(h==='resume'){
 const a=stage.querySelector('.cvBar a')
@@ -224,5 +269,5 @@ if(h==='shelf')ready.then(()=>document.querySelectorAll('.book canvas').forEach(
 onhashchange=route;route()
 function step(d){if(detail.open)return;let i=pages.indexOf(location.hash.slice(1)||'home');if(pages[i+d])go(pages[i+d])}
 onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
-let startX;ontouchstart=e=>startX=e.touches[0].clientX;ontouchend=e=>{if(stage.dataset.page==="resume")return;let d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>65)step(d>0?-1:1)}
+let startX;ontouchstart=e=>startX=e.touches[0].clientX;ontouchend=e=>{if(detail.open||stage.dataset.page==="resume")return;let d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>65)step(d>0?-1:1)}
 detail.onclick=e=>{if(e.target===detail)detail.close()}
