@@ -43,10 +43,10 @@ function openIntern(){show(`<section class="internship" aria-label="Internship d
 <div class="line"><h2>Xianfeng Futures Co., Ltd.</h2><span>Shanghai, China</span></div>
 <div class="line role"><strong>Project Department Intern</strong><span>Jun 2026 – Aug 2026</span></div>
 <ul>
-<li>Coordinated <b>2 investor education and promotional events</b> that attracted <b>100+ participants</b> and generated <b>25+ inquiries</b> from prospective clients. Managed poster design, promotional videos, scheduling, venue setup and on-site logistics.</li>
-<li>Managed the company’s WeChat Channels and Official Account, from research and scriptwriting to production and publishing. Published <b>10+ videos and 25+ articles</b> and grew the follower base by <b>8%</b>.</li>
-<li>Analyzed futures prices, trading volume, open interest and industry trends using the Mysteel database and Excel. Produced <b>5 market updates and 1 futures report each week</b> for WeChat.</li>
-<li>Built Tableau and Excel dashboards to track <b>6+ metrics</b>, including views, engagement, traffic sources, follower growth and audience retention, to guide content decisions.</li>
+<li><b>Investor events.</b> I coordinated <b>2 investor education and promotional events</b>, from designing posters and producing videos to scheduling, setting up the venue and managing on-site logistics. The events drew <b>100+ participants</b> and generated <b>25+ inquiries</b> from prospective clients.</li>
+<li><b>WeChat publishing.</b> I managed the company’s WeChat Channels and Official Account. I researched topics, wrote scripts and published <b>10+ videos and 25+ articles</b>. Our follower count grew by <b>8%</b> during my internship.</li>
+<li><b>Futures research.</b> I used Mysteel and Excel to compare futures prices, trading volume and open interest with broader industry trends. Each week, I turned that research into <b>5 market updates and 1 futures report</b> for WeChat.</li>
+<li><b>Audience analytics.</b> I built Tableau and Excel dashboards to track <b>6+ metrics</b>, including views, engagement, traffic sources, follower growth and audience retention. I used those trends to guide what we published next.</li>
 </ul>
 </section>`);detail.scrollTop=0}
 
