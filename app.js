@@ -163,11 +163,19 @@ const experiences=[
  ['Personal','Homemade Bakery','Co-founder · Marketing &amp; Operations','2025 – Present','bakery','View work','openBakery'],
  ['Education','UBC Sauder','Business + Computer Science (BUCS)','2025 – 2029','ubc','View details','openUniversity']
 ]
+function personalEntries(){
+ const entries=[
+  ['Homemade Bakery','Co-founder · Marketing &amp; Operations','2025 – Present','View work','openBakery()'],
+  ['Imprint – Disney Marketing Innovation Challenge','Team Leader · Case Competition','Feb 2026','View project',"caseNote('disney')"],
+  ['PM Club – Heist Product Design Challenge','Team Leader · Case Competition','Nov 2025','View project',"caseNote('heist')"]
+ ]
+ return entries.map(([title,role,date,cta,action])=>'<button class="personalEntry" onclick="'+action+'"><strong>'+title+'</strong><time>'+date+'</time><small>'+role+'</small><em>'+cta+' ↗</em></button>').join('')
+}
 function experiencePage(){
  return img('07-baker',-.7,11,34,90,'','Lucy with a tray of cream puffs')+heading(3,'Experience',31,14)+img('Shared-line',70,18,19)+
  '<section class="expFolder"><div role="tablist" aria-label="Experience categories" onkeydown="experienceKeys(event)">'+
  experiences.map(([name],i)=>'<button role="tab" id="xpTab'+i+'" aria-selected="'+(!i)+'" aria-controls="xpPanel'+i+'" tabindex="'+(i?-1:0)+'" onclick="selectExperience('+i+')">'+name+' <span>Experience</span></button>').join('')+'</div>'+
- experiences.map(([,title,role,date,art,cta,action],i)=>'<div role="tabpanel" id="xpPanel'+i+'" aria-labelledby="xpTab'+i+'" '+(i?'hidden':'')+'><button class="xpEntry" onclick="'+action+'()"><span class="xpArt">'+pic('07-'+art)+'</span><span><time>'+date+'</time><strong>'+title+'</strong><small>'+role+'</small><em>'+cta+' ↗</em></span></button></div>').join('')+'</section>'
+ experiences.map(([,title,role,date,art,cta,action],i)=>'<div role="tabpanel" id="xpPanel'+i+'" aria-labelledby="xpTab'+i+'" '+(i?'hidden':'')+'>'+(i===1?personalEntries():'<button class="xpEntry" onclick="'+action+'()"><span class="xpArt">'+pic('07-'+art)+'</span><span><time>'+date+'</time><strong>'+title+'</strong><small>'+role+'</small><em>'+cta+' ↗</em></span></button>')+'</div>').join('')+'</section>'
 }
 function selectExperience(i){
  const tabs=stage.querySelectorAll('.expFolder [role=tab]')
