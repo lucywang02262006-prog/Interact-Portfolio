@@ -144,7 +144,7 @@ const keys=['budget','campus','stats'],cats=titles.map(x=>x.toLowerCase())
 const volumes=[
 {intro:'I like building things that fit into everyday routines, from a little farm that grows while I study to a budget tracker for student events.',
 topics:skillGroups.map(([name,desc,tools])=>[name,tools]),
-cards:[['Event Budget Tracker','TypeScript · REST API · CSV','code',()=>caseNote('tracker')]]},
+cards:[['Tidebud Island','Cozy farming game · Godot 4','sprout','tidebud'],['Event Budget Tracker','TypeScript · REST API · CSV','code',()=>caseNote('tracker')]]},
 {intro:'I’ve managed live events, a publishing calendar and two student teams. Each project started with a practical question about what the audience needed and what we could deliver on time.',
 topics:[['Operations','At Xianfeng Futures, I coordinated investor events and ran the company’s WeChat channels.'],['Marketing strategy','For Imprint, I led a team exploring how Disney+ Perks could reach more Canadian families.'],['Product design','For the Heist challenge, I helped our team turn investor research into a dashboard prototype.']],
 cards:[['Xianfeng Futures','Event & WeChat operations','calendar',()=>caseNote('operations')],['Imprint · Disney+ Perks','Marketing innovation challenge','bag',()=>caseNote('disney')],['PM Club · Heist','VC Radar · Product design challenge','report',()=>caseNote('heist')]]},
@@ -158,6 +158,7 @@ cards:[['Home Bakery','Co-founder · Products, posters & social media','cake',op
 
 {intro:'',topics:[],cards:[]}]
 const marks={
+sprout:'M12 21V13C12 8 15 4 22 4C22 10 18 13 12 13 M12 16C12 11 8 8 2 8C2 14 6 16 12 16 M6 21H18',
 code:'M8 7 3 12 8 17 M16 7 21 12 16 17 M14 4 10 20',
 cake:'M4 11H20L18 21H6Z M5 11C0 7 6 4 9 6C10 1 16 2 16 6C21 5 23 9 19 11 M10 14 11 18 M15 14 14 18',
 calendar:'M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15L11 18L16 13',
@@ -175,7 +176,6 @@ return book()+`<div class="techPages volumes"><section>
 <h2>${titles[i]}</h2><p>${v.intro}</p>
 ${v.topics.map(([name,copy])=>`<div class="topic"><h3>${name}</h3><p>${copy}</p></div>`).join('')}
 </section><section><a class="backShelf" href="#shelf">← Back to Shelf</a><h3>Selected Work</h3>
-${i===0?tidebudCard():''}
 ${v.cards.map(([title,caption,icon],index)=>`<button class="entryCard" onclick="openEntry(${i},${index})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${marks[icon]}"/></svg><span><b>${title}</b><small>${caption}</small></span><i aria-hidden="true">↗</i></button>`).join('')}
 </section></div>`
 }

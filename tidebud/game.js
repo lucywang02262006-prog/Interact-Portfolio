@@ -5,14 +5,6 @@ const tidebudShots = [
   ['automation', 'Choosing what runs while I’m away', 'Seven individual switches for jobs from watering to selling crops.']
 ]
 
-function tidebudCard() {
-  return `<a class="islandCard" href="#tidebud" aria-haspopup="dialog">
-    <img src="tidebud/zoom.png" width="1280" height="720" alt="">
-    <span><b>Tidebud Island</b><small>Cozy farming game · Godot 4</small></span>
-    <i aria-hidden="true">↗</i>
-  </a>`
-}
-
 function openTidebud() {
   const repo = 'https://github.com/lucywang02262006-prog/Tidebud-Island'
   const download = 'https://raw.githubusercontent.com/lucywang02262006-prog/Tidebud-Island/playtest-0.5.5/Tidebud-0.5.5-'
@@ -68,6 +60,6 @@ function openTidebud() {
     if (location.hash !== '#tidebud' || detail.open) return
     history.replaceState(null, '', '#technology')
     document.title = 'Technology · Lucy Wang'
-    stage.querySelector('.islandCard')?.focus()
+    stage.querySelector('.entryCard')?.focus()
   }, {once:true})
 }
