@@ -62,7 +62,7 @@ return cv
 }
 
 const skillGroups=[
-['Software Development','Building functional and user-oriented applications.','Java · Python · TypeScript · HTML & CSS · REST APIs · Git & GitHub'],
+['Software Development','Building functional and user-oriented applications.','Godot 4 · GDScript · Java · Python · TypeScript · HTML & CSS · REST APIs · Git & GitHub'],
 ['Data Analytics','Turning complex data into meaningful business insights.','Python (Pandas) · Microsoft Excel · Tableau · Data Cleaning · Data Transformation · Data Visualization'],
 ['Digital Design','Creating intuitive and visually engaging digital experiences.','Figma · UI/UX Design · Interactive Prototyping · Web Design · Digital Content Creation'],
 ['Business & Technology','Bridging technical capabilities and business objectives.','Business Analytics · Dashboard Development · Financial Market Analysis · Product Development · Business Process Improvement']]
@@ -142,7 +142,7 @@ const keys=['budget','campus','stats'],cats=titles.map(x=>x.toLowerCase())
 // Each volume has an introduction, overview topics and a list of clickable cards.
 // Append [title, caption, icon, action] to cards. Actions can be an existing function or a hash route.
 const volumes=[
-{intro:'My technical background combines software development, data analytics, and digital design. I enjoy building practical applications, transforming raw data into actionable insights, and exploring how technology can improve business processes and user experiences.',
+{intro:'I like building things that fit into everyday routines, from a little farm that grows while I study to a budget tracker for student events.',
 topics:skillGroups.map(([name,desc,tools])=>[name,tools]),
 cards:[['Event Budget Tracker','TypeScript · REST API · CSV','code',()=>caseNote('tracker')]]},
 {intro:'I’ve managed live events, a publishing calendar and two student teams. Each project started with a practical question about what the audience needed and what we could deliver on time.',
@@ -175,6 +175,7 @@ return book()+`<div class="techPages volumes"><section>
 <h2>${titles[i]}</h2><p>${v.intro}</p>
 ${v.topics.map(([name,copy])=>`<div class="topic"><h3>${name}</h3><p>${copy}</p></div>`).join('')}
 </section><section><a class="backShelf" href="#shelf">← Back to Shelf</a><h3>Selected Work</h3>
+${i===0?tidebudCard():''}
 ${v.cards.map(([title,caption,icon],index)=>`<button class="entryCard" onclick="openEntry(${i},${index})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${marks[icon]}"/></svg><span><b>${title}</b><small>${caption}</small></span><i aria-hidden="true">↗</i></button>`).join('')}
 </section></div>`
 }
@@ -248,10 +249,12 @@ function inspectBook(i){
 let cvURL
 function route(){
 detail.close();window.scrollTo(0,0);let h=location.hash.slice(1)||'home';if(h==='creative'||h==='journal')h='artwork';if(h==='bakery')h='entrepreneurship';let modal=h==='contact';if(modal||h==='contents')h='home'
+const gamePage=h==='tidebud';if(gamePage)h='technology'
 const campus=h==='campus';if(campus)h='entrepreneurship'
 document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(cats.includes(h)||keys.includes(h)?'shelf':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 if(modal)contact()
 stage.dataset.page=h;stage.className=cats.includes(h)?"tech":keys.includes(h)?'project':h;stage.innerHTML=(['home','shelf'].includes(h)?'':pic('Shared-paper'))+page(h)
+if(gamePage)openTidebud()
 if(campus){
 history.replaceState(null,'','#entrepreneurship')
 openBakery()
@@ -263,7 +266,7 @@ if(!cvURL) cvURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(a.href.split
 a.href=cvURL
 }
 }
-document.title=(h[0].toUpperCase()+h.slice(1))+' · Lucy Wang'
+document.title=(gamePage?'Tidebud Island':h[0].toUpperCase()+h.slice(1))+' · Lucy Wang'
 if(h==='shelf')ready.then(()=>document.querySelectorAll('.book canvas').forEach((c,i)=>renderBook(c,titles[i],0,1095)))
 }
 onhashchange=route;route()

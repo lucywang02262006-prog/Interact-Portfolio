@@ -1,0 +1,63 @@
+.islandCard {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  margin:1.2cqw auto 1.4cqw;
+  padding:.85cqw;
+  width:98%;
+  border:1px solid #aa956e77;
+  border-radius:.75cqw;
+  background:#fffbef;
+  box-shadow:0 .35cqw .55cqw #604d2918;
+  position:relative;
+  text-decoration:none;
+  color:#403b29;
+}
+.islandCard::before {
+  content:"";
+  position:absolute;
+  top:-.62cqw;
+  left:36%;
+  width:28%;
+  height:1.9cqw;
+  background:#c6c48aab;
+  transform:rotate(-4deg);
+  clip-path:polygon(2% 0,100% 0,98% 31%,100% 66%,98% 100%,0 100%,2% 58%,0 30%);
+}
+.islandCard:hover, .islandCard:focus-visible { color:var(--olive); box-shadow:0 .5cqw .8cqw #604d2930 }
+.islandCard img {grid-column:1/-1;width:100%;height:14cqw;object-fit:cover;border-radius:.36cqw}
+.islandCard span {padding:.6cqw .5cqw .1cqw}
+.islandCard b {font:600 2cqw/1.12 var(--serif)}
+.islandCard small {display:block;font:1.25cqw/1.5 var(--sans);color:#5c6040}
+.islandCard i {font:2.2cqw var(--serif);color:var(--olive);padding-right:.6cqw}
+dialog:has(.islandNote) {width:min(1120px,94vw);max-width:94vw;max-height:94dvh;padding:42px 30px 28px;text-align:left}
+.islandNote {display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3vw,42px);align-items:center}
+.islandNote>* {min-width:0}
+.islandGallery {padding:10px 10px 0;background:#fffdf6;box-shadow:0 3px 12px #62472624;border:1px solid #ad906246}
+dialog .islandGallery img {display:block;width:100%;max-width:100%;height:auto;max-height:none}
+.islandControls {display:flex;gap:6px;align-items:center;justify-content:space-between;text-align:center;font:italic 18px/1.15 var(--serif)}
+dialog .islandControls button:not(#close) {border:none;color:var(--olive);font:24px var(--serif);width:44px;height:44px;padding:0;margin:3px 0}
+.islandControls button:hover {background:#eeeddc}
+.islandKicker {font:600 12px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--olive)}
+dialog .islandNote h2 {font:italic 500 clamp(36px,4vw,54px)/1.08 var(--serif);margin:10px 0}
+dialog .islandNote p {margin:12px 0;font:16px/1.46 var(--sans)}
+.islandLinks {display:flex;gap:10px;margin:18px 0 10px}
+dialog .islandLinks a {display:flex;justify-content:center;align-items:center;gap:10px;flex:1;background:#566235;border:0;margin:0;padding:11px 5px;text-decoration:none;font:600 16px var(--sans)}
+dialog .islandLinks a:hover {background:#414c26}
+.islandNote small {display:block;font:13px/1.45 var(--sans);color:#665f48}
+dialog .islandSource {color:var(--olive);background:transparent;border:none;border-radius:0;padding:6px 0;margin:8px 0 0;font:600 16px var(--sans);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px) and (orientation:portrait) {
+  .volumes .islandCard {width:100%;margin:14px 0;padding:9px;border-radius:8px}
+  .islandCard img {height:auto}
+  .islandCard::before {height:19px;top:-6px}
+  .islandCard span {padding:9px 4px 2px}
+  .islandCard b {font-size:22px}
+  .islandCard i {font-size:25px}
+  .islandCard small {font-size:14px}
+}
+@media(max-width:850px) {
+  dialog:has(.islandNote) {padding:40px 16px 18px}
+  .islandNote {display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .islandControls {font-size:16px}
+  .islandGallery {padding:6px 6px 0}
+}
